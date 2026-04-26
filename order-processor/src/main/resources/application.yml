@@ -1,0 +1,14 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    consumer:
+      group-id: ${ORDER_PROCESSOR_GROUP_ID:order-processor-group}
+
+app:
+  topics:
+    order-created: ${ORDER_CREATED_TOPIC:order_created}
+    order-processed: ${ORDER_PROCESSED_TOPIC:order_processed}
+    order-failed: ${ORDER_FAILED_TOPIC:order_failed}
